@@ -1,0 +1,51 @@
+/* ── ShopDjango Main Styles ── */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Product card */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12) !important;
+}
+.product-thumb {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Navbar */
+.navbar-brand {
+  font-size: 1.4rem;
+  letter-spacing: -0.5px;
+}
+
+/* Badges */
+.badge {
+  font-weight: 500;
+}
+
+/* Cards */
+.card {
+  border-radius: 12px;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 10px;
+}
+
+/* Hero */
+.hero-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Checkout — ShopDjango{% endblock %}
+
+{% block content %}
+<h3 class="mb-4"><i class="fas fa-credit-card me-2"></i>Checkout</h3>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-4">Shipping Details</h5>
+        <form method="POST">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <button type="submit" class="btn btn-primary mt-3 w-100">
+            <i class="fas fa-check-circle me-2"></i>Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Order Summary</h5>
+        <hr/>
+        {% for item in cart %}
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ item.product.name }} × {{ item.quantity }}</span>
+          <span>${{ item.total_price }}</span>
+        </div>
+        {% endfor %}
+        <hr/>
+        <div class="d-flex justify-content-between fw-bold fs-5">
+          <span>Total</span>
+          <span class="text-primary">${{ cart.get_total_price }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
